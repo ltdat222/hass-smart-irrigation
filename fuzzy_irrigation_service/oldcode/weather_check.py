@@ -2,7 +2,7 @@ import requests
 
 def get_weather():
     url = "https://api.openweathermap.org/data/2.5/weather"
-    api_key = "0a08f66f39233180cafa3eeeca93f13b"
+    api_key = ""
     params = {
         "q": "Long Xuyen",
         "appid": api_key,
@@ -22,3 +22,4 @@ def get_weather():
         print(f"Lỗi {response.status_code}: {response.text}")
 
 get_weather()
+
