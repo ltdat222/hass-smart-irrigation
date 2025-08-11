@@ -63,7 +63,7 @@ def fuzzy_infer(moisture, temp):
     )
 
     if np.sum(agg) == 0:
-        print("⚠️ Kết quả fuzzy bằng 0 → Trả về mặc định 20")
+        print("Kết quả fuzzy bằng 0 → Trả về mặc định 20")
         return 20
 
     result = np.sum(agg * x_out) / np.sum(agg)
@@ -81,3 +81,4 @@ test_values = [
 for idx, (moisture, temp) in enumerate(test_values):
     result = fuzzy_infer(moisture, temp)
     print(f"Test {idx+1}: Độ ẩm={moisture}%, Nhiệt độ={temp}°C → Mức tưới fuzzy: {result}%")
+
