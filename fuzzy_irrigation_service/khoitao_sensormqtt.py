@@ -2,7 +2,7 @@ import json
 import paho.mqtt.client as mqtt
 #cái gốc
 mqttc = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-mqttc.username_pw_set("mqttuser", "mqtt123")
+mqttc.username_pw_set("", "")
 mqttc.connect("homeassistant", 1883, 60)
 mqttc.loop_start()
 
@@ -50,3 +50,4 @@ mqttc.publish("homeassistant/sensor/battery_1/config", json.dumps({
 
 mqttc.loop_stop()
 mqttc.disconnect()
+
