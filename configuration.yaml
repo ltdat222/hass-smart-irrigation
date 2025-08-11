@@ -1,0 +1,184 @@
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+homeassistant:
+  name: "Thành phố Long Xuyên"
+  latitude: 10.3864 # Vĩ độ của Long Xuyên
+  longitude: 105.4352 # Kinh độ của Long Xuyên
+  elevation: 2 # Độ cao so với mực nước biển (m)
+  unit_system: metric # Hệ đơn vị (dùng hệ mét)
+  time_zone: Asia/Ho_Chi_Minh # Múi giờ Việt Nam
+  allowlist_external_dirs:
+    - "/config"
+  media_dirs:
+    media: "/media"
+  # auth_providers:
+  #   - type: homeassistant
+  #   - type: trusted_networks
+  #     trusted_networks:
+  #       - 127.0.0.1
+  #       - 172.18.0.1
+  #       - 172.18.0.2
+  #       - 192.168.1.0/24 # (Nếu bạn truy cập từ mạng LAN)
+  # customize:
+  #   sensor.tuoi_cay_mo:
+  #     friendly_name: "Mức tưới cây (Fuzzy)"
+  #   sensor.trang_thai_dat:
+  #     friendly_name: "Trạng thái đất (Fuzzy)"
+
+#Pysript
+pyscript:
+  allow_all_imports: true
+  hass_is_global: true
+#Duck DNS
+http:
+
+# #Phần đang làm
+sensor:
+  # - platform: sensor_tuya_fuzzy
+
+  - platform: soil_sensor #pycustom
+  - platform: fuzzy_watering
+    name: "Irrigation Sensor"
+    moisture_sensor: sensor.soil_moisture
+    temperature_sensor: sensor.soil_temperature
+
+  - platform: fuzzy_watering
+    name: "Vườn rau mức độ tưới"
+    moisture_sensor: sensor.do_am_dat_vuon
+    temperature_sensor: sensor.nhiet_do_vuon
+
+# scan_interval: 15 # thời gian cập nhật lại theo giây
+# switch:
+#   - platform: switch_tuya_fuzzy
+#Khu test
+
+switch:
+  - platform: water_pump
+  - platform: fertilizer_pump
+input_text:
+  fuzzy_watering_status:
+    name: Trang thai tuoi fuzzy
+    max: 255
+  # last_irrigation_time:
+  #   name: Lần tưới gần nhất
+  #   initial: "Chưa tưới"
+input_number:
+  fuzzy_watering_level:
+    name: Muc do tuoi fuzzy
+    min: 0
+    max: 100
+    step: 0.1
+    unit_of_measurement: "%"
+# # Example configuration.yaml entry
+# mqtt:
+#   sensor:
+#     - name: "turned on"
+#       state_topic: "pump/timestamp_on"
+#       device_class: "timestamp"
+#       value_template: "{{ as_datetime(value) }}"
+#       unique_id: "hp_1231232_ts_on"
+#       device:
+#         name: "Heat pump"
+#         identifiers:
+#           - "hp_1231232"
+mqtt:
+  sensor:
+    - name: "Độ ẩm đất vườn"
+      state_topic: "sensor/garden/data"
+      unit_of_measurement: "%"
+      value_template: "{{ value_json.moisture }}" #"moisture":
+      icon: mdi:water-percent
+
+    - name: "test"
+      state_topic: "sensor/garden/data"
+      unit_of_measurement: "%"
+      value_template: "{{ value_json.moisture }}" #"moisture":
+      icon: mdi:water-percent
+
+    - name: "Nhiệt độ vườn"
+      state_topic: "sensor/garden/data"
+      unit_of_measurement: "°C"
+      value_template: "{{ value_json.temperature }}" #"temperature":
+      icon: mdi:thermometer
+
+    - name: "Pin cảm biến vườn"
+      state_topic: "sensor/garden/data"
+      unit_of_measurement: "%"
+      device_class: battery
+      value_template: "{{ value_json.battery }}" #"battery":
+  switch:
+    - name: "Máy bơm nước"
+      state_topic: "garden/pump/state"
+      command_topic: "garden/pump/set"
+      payload_on: "ON"
+      payload_off: "OFF"
+      state_on: "ON"
+      state_off: "OFF"
+      qos: 1
+      retain: true
+      icon: mdi:water-pump
+#Cấu hình tưới logic mờ
+input_boolean:
+  fuzzy_watering_enable:
+    name: Tưới tự động theo mức độ tưới bằng Logic Mờ
+    initial: false
+  auto_watering_enabled:
+    name: Tưới tự động theo độ ẩm đất
+    initial: false
+input_select:
+  fuzzy_soil_sensor:
+    name: Cảm biến độ ẩm đất
+    options:
+      - sensor.soil_moisture
+      - sensor.tuya_sensor_humidity
+      - sensor.do_am_dat_vuon
+      - sensor.0xa4c1388f0ca974ce_soil_moisture
+    initial: sensor.soil_moisture
+  fuzzy_temp_sensor:
+    name: Cảm biến nhiệt độ
+    options:
+      - sensor.soil_temperature
+      - sensor.tuya_temperature
+      - sensor.nhiet_do_vuon
+      - sensor.0xa4c1388f0ca974ce_temperature
+    initial: sensor.soil_temperature
+  fuzzy_switch:
+    name: Công tắc bơm nước
+    options:
+      - switch.water_pump
+      - switch.fertilizer_pump
+      - switch.0x70b3d52b60141118
+      - switch.may_bom_nuoc
+    initial: switch.water_pump
+
+#Telegram
+# Example configuration.yaml entry for the Telegram Bot
+telegram_bot:
+  - platform: polling
+    api_key: 7785617612:AAERXVdpVe0EKD6VcBuXJDWo1ymxUue0Jnc
+    allowed_chat_ids:
+      - 7654655890
+
+# Example configuration.yaml entry for the notifier
+notify:
+  - platform: telegram
+    name: NOTIFIER_NAME
+    chat_id: 7654655890
+#Maria DB
+# recorder:
+#   db_url: mysql://homeassistant:hassdbmariadb@core-mariadb/homeassistant?charset=utf8mb4
+#Database
+recorder:
+  purge_keep_days: 7 # Chỉ giữ dữ liệu lịch sử trong 7 ngày gần nhất
+  auto_purge: true # Tự động dọn dữ liệu cũ mỗi khi đến hạn
+  purge_interval: 1 # Dọn dẹp mỗi 1 ngày (mặc định là mỗi đêm)
+#Trong trường hợp sd card thì phải cấu hình khác
