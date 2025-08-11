@@ -4,7 +4,7 @@ import random
 import paho.mqtt.client as mqtt
 
 mqttc = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-mqttc.username_pw_set("mqttuser", "mqtt123")
+mqttc.username_pw_set("", "")
 mqttc.connect("homeassistant", 1883, 60)
 mqttc.loop_start()
 
@@ -22,3 +22,4 @@ try:
 except KeyboardInterrupt:
     mqttc.loop_stop()
     mqttc.disconnect()
+
