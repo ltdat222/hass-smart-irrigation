@@ -1,0 +1,21 @@
+---
+appdaemon:
+  latitude: 21.028511
+  longitude: 105.804817
+  elevation: 10
+  time_zone: Asia/Ho_Chi_Minh
+  plugins:
+    HASS:
+      threads: 10
+      type: hass
+      ha_url: http://homeassistant:8123
+      token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI2ZjFkZDY1ZTAzZmY0ZGM1ODM0ZDA3Mzc1ZjhhOTgyMiIsImlhdCI6MTc0MzE5OTIyOSwiZXhwIjoyMDU4NTU5MjI5fQ.GnwrYd3r2pWwpKsSsT3QDPqHMI8YvNl_HeaNBLfN0n0
+      cert_verify: False
+      namespace: default
+
+http:
+  url: http://127.0.0.1:5050
+admin:
+api:
+hadashboard:
+  dash_url: http://homeassistant:5050

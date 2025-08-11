@@ -1,0 +1,40 @@
+---
+hello_world:
+  module: hello
+  class: HelloWorld
+print_today_app:
+  module: print_today
+  class: PrintTodayApp
+#bật switch nếu độ ẩm dưới 30 (ver 1)
+auto_water_pump:
+  module: auto_water_pump
+  class: AutoWaterPump
+  sensor: sensor.soil_moisture
+  switch: switch.water_pump
+  threshold: 30
+  disable: True
+#Tưới trong dòng 3 phút sẽ tắt nếu >70 độ ẩm đất (ver 2)
+irrigation_timer:
+  module: irrigation_timer
+  class: IrrigationTimer
+  disable: True
+#Logic mờ
+fuzzy_watering:
+  module: fuzzy_watering
+  class: FuzzyWatering
+  soil_sensor_selector: input_select.fuzzy_soil_sensor
+  temperature_sensor_selector: input_select.fuzzy_temp_sensor
+  switch_selector: input_select.fuzzy_switch
+  enable_switch: input_boolean.fuzzy_watering_enable
+  # disable: True
+#Tưới nâng cao <30 thì bật tưới, tắt khi >70 hoặc hết thời gian (ver 3)
+tudong_tuoi_theo_cambien:
+  module: tudongtuoitheocambien
+  class: SmartAutoWaterPump
+  sensor: sensor.soil_moisture
+  switch: switch.water_pump
+  enable_switch: input_boolean.auto_watering_enabled
+  threshold_on: 25
+  threshold_off: 75
+  max_duration: 180
+  # disable: True
