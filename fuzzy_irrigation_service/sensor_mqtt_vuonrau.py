@@ -3,9 +3,9 @@ import time
 import json
 import random
 
-BROKER = "homeassistant"
-USERNAME = "mqttuser"
-PASSWORD = "mqtt123"
+BROKER = "homeassistant" #change for suit for your broker
+USERNAME = ""
+PASSWORD = ""
 
 TOPIC = "sensor/garden/data"
 
@@ -47,3 +47,4 @@ except KeyboardInterrupt:
     client.loop_stop()
 except Exception as e:
     print("Lỗi khi chạy script:", e)
+
