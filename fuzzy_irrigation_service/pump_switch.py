@@ -1,8 +1,8 @@
 import paho.mqtt.client as mqtt
 
 BROKER = "homeassistant"
-USERNAME = "mqttuser"
-PASSWORD = "mqtt123"
+USERNAME = ""
+PASSWORD = ""
 
 COMMAND_TOPIC = "garden/pump/set"
 STATE_TOPIC = "garden/pump/state"
@@ -39,3 +39,4 @@ except KeyboardInterrupt:
     client.loop_stop()
 except Exception as e:
     print("Không thể kết nối đến MQTT broker. Lỗi:", e)
+
