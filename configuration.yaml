@@ -141,7 +141,6 @@ input_select:
       - sensor.soil_moisture
       - sensor.tuya_sensor_humidity
       - sensor.do_am_dat_vuon
-      - sensor.0xa4c1388f0ca974ce_soil_moisture
     initial: sensor.soil_moisture
   fuzzy_temp_sensor:
     name: Cảm biến nhiệt độ
@@ -149,7 +148,6 @@ input_select:
       - sensor.soil_temperature
       - sensor.tuya_temperature
       - sensor.nhiet_do_vuon
-      - sensor.0xa4c1388f0ca974ce_temperature
     initial: sensor.soil_temperature
   fuzzy_switch:
     name: Công tắc bơm nước
@@ -159,15 +157,13 @@ input_select:
       - switch.0x70b3d52b60141118
       - switch.may_bom_nuoc
     initial: switch.water_pump
-
 #Telegram
 # Example configuration.yaml entry for the Telegram Bot
 telegram_bot:
   - platform: polling
-    api_key: 7785617612:AAERXVdpVe0EKD6VcBuXJDWo1ymxUue0Jnc
+    api_key: 
     allowed_chat_ids:
-      - 7654655890
-
+      - 
 # Example configuration.yaml entry for the notifier
 notify:
   - platform: telegram
@@ -175,7 +171,7 @@ notify:
     chat_id: 7654655890
 #Maria DB
 # recorder:
-#   db_url: mysql://homeassistant:hassdbmariadb@core-mariadb/homeassistant?charset=utf8mb4
+#   db_url: 
 #Database
 recorder:
   purge_keep_days: 7 # Chỉ giữ dữ liệu lịch sử trong 7 ngày gần nhất
