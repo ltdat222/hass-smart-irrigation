@@ -5,10 +5,10 @@ import paho.mqtt.client as mqtt
 import skfuzzy as fuzz
 
 # ========== MQTT Configuration ==========
-MQTT_BROKER = "192.168.1.124"       # ⚠️ Đổi thành IP của Home Assistant (nơi chạy Mosquitto broker)
+MQTT_BROKER = ""       # Đổi thành IP của Home Assistant (nơi chạy Mosquitto broker)
 MQTT_PORT = 1883
-MQTT_USER = "fuzzy_mqtt"            # ⚠️ Thay bằng username bạn đã tạo trong Home Assistant
-MQTT_PASS = "fuzzy123"              # ⚠️ Thay bằng password tương ứng
+MQTT_USER = ""            # Thay bằng username bạn đã tạo trong Home Assistant
+MQTT_PASS = ""              # Thay bằng password tương ứng
 
 MQTT_TOPIC_SUB = "home/soil_data"          # Topic nhận dữ liệu moisture + temperature
 MQTT_TOPIC_PUB = "home/irrigation_level"   # Topic gửi kết quả fuzzy tưới cây
@@ -36,13 +36,13 @@ def calculate_irrigation(moisture, temperature):
 # ========== MQTT Events ==========
 def on_connect(client, userdata, flags, rc):
     if rc == 0:
-        print("✅ Connected to MQTT broker successfully")
+        print("Connected to MQTT broker successfully")
         client.subscribe(MQTT_TOPIC_SUB)
     else:
-        print(f"❌ Failed to connect. Return code={rc}")
+        print(f"Failed to connect. Return code={rc}")
 
 def on_disconnect(client, userdata, rc):
-    print(f"❌ Disconnected from MQTT broker (rc={rc})")
+    print(f"Disconnected from MQTT broker (rc={rc})")
 
 def on_message(client, userdata, msg):
     try:
@@ -52,7 +52,7 @@ def on_message(client, userdata, msg):
 
         result = calculate_irrigation(moisture, temperature)
         client.publish(MQTT_TOPIC_PUB, result)
-        print(f"📥 Moisture={moisture} | Temp={temperature} → 🚿 Irrigation={result}")
+        print(f"📥 Moisture={moisture} | Temp={temperature} → Irrigation={result}")
     except Exception as e:
         print(f"[ERROR] on_message: {e}")
 
@@ -65,3 +65,4 @@ client.on_message = on_message
 
 client.connect(MQTT_BROKER, MQTT_PORT, 60)
 client.loop_forever()
+
