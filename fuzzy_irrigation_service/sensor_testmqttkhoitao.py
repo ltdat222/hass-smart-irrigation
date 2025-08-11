@@ -7,7 +7,7 @@ logging.basicConfig(level=logging.DEBUG)
 mqttc = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 mqttc.enable_logger()
 
-mqttc.username_pw_set("mqttuser", "mqtt123")
+mqttc.username_pw_set("", "") #account and password here
 mqttc.connect("homeassistant", 1883, 60)
 mqttc.loop_start()
 
@@ -25,3 +25,4 @@ mqttc.publish("homeassistant/sensor/temp_1/config", payload="null", retain=True)
 #payload=json.dumps(config_payload)
 mqttc.loop_stop()
 mqttc.disconnect()
+
