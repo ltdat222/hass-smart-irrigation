@@ -2,7 +2,7 @@ import requests
 from datetime import datetime
 # Code này đang bị lỗi
 def get_hourly_forecast():
-    api_key = "0a08f66f39233180cafa3eeeca93f13b"
+    api_key = ""
     lat = 10.3864   # Vĩ độ của Long Xuyên
     lon = 105.4352  # Kinh độ của Long Xuyên
 
@@ -32,3 +32,4 @@ def get_hourly_forecast():
         print(f"Lỗi {response.status_code}: {response.text}")
 
 get_hourly_forecast()
+
