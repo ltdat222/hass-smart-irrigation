@@ -9,7 +9,7 @@ print("Đang lắng nghe dữ liệu từ COM4...")
 
 # Cấu hình kết nối MQTT
 mqttc = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
-mqttc.username_pw_set("mqttuser", "mqtt123")
+mqttc.username_pw_set("", "")
 mqttc.connect("homeassistant", 1883, 60)
 mqttc.loop_start()
 
@@ -65,7 +65,7 @@ try:
             print(f"Đã gửi moisture={data.get('moisture')}%, battery={data.get('battery')}% lên MQTT")
 
         except json.JSONDecodeError:
-            print("⚠️ Dữ liệu không phải JSON hợp lệ")
+            print("Dữ liệu không phải JSON hợp lệ")
 
         time.sleep(1)
 
@@ -73,3 +73,4 @@ except KeyboardInterrupt:
     print("Dừng chương trình.")
     mqttc.loop_stop()
     mqttc.disconnect()
+
